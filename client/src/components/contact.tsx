@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/hooks/useLanguage';
 
 export default function Contact() {
+  const { t } = useLanguage();
   return (
     <section id="contact" className="py-20 bg-georgian-dark text-white" data-testid="contact-section">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -8,16 +10,16 @@ export default function Contact() {
           <div className="animate-slide-up">
             <div className="inline-flex items-center bg-georgian-brown/20 border border-georgian-gold/30 rounded-full px-6 py-2 mb-6">
               <i className="fas fa-map-marker-alt georgian-gold mr-2"></i>
-              <span className="georgian-cream font-medium">Visit Us</span>
+              <span className="georgian-cream font-medium">{t('visitUs')}</span>
             </div>
             
             <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-6" data-testid="contact-title">
-              Find Us in
-              <span className="georgian-gold"> Baku</span>
+              {t('contactTitle')}
+              <span className="georgian-gold">{t('contactTitleAccent')}</span>
             </h2>
             
             <p className="georgian-cream text-lg mb-8 leading-relaxed" data-testid="contact-description">
-              Located in the heart of Baku, Azerbaijan, Georgian Point welcomes you to experience authentic Georgian cuisine in a warm and inviting atmosphere.
+              {t('contactDescription')}
             </p>
 
             <div className="space-y-6 mb-8">
@@ -26,9 +28,9 @@ export default function Contact() {
                   <i className="fas fa-map-marker-alt text-lg"></i>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg">Address</h3>
+                  <h3 className="font-semibold text-lg">{t('address')}</h3>
                   <p className="georgian-cream">Baku, Azerbaijan</p>
-                  <p className="text-sm text-gray-400">City Center Location</p>
+                  <p className="text-sm text-gray-400">{t('cityCenter')}</p>
                 </div>
               </div>
 
@@ -37,9 +39,9 @@ export default function Contact() {
                   <i className="fas fa-clock text-lg"></i>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg">Opening Hours</h3>
-                  <p className="georgian-cream">Monday - Sunday</p>
-                  <p className="text-sm text-gray-400">11:00 AM - 11:00 PM</p>
+                  <h3 className="font-semibold text-lg">{t('openingHours')}</h3>
+                  <p className="georgian-cream">{t('mondayToSunday')}</p>
+                  <p className="text-sm text-gray-400">{t('hours')}</p>
                 </div>
               </div>
 
@@ -48,9 +50,9 @@ export default function Contact() {
                   <i className="fas fa-phone text-lg"></i>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg">Reservations</h3>
+                  <h3 className="font-semibold text-lg">{t('reservations')}</h3>
                   <p className="georgian-cream">+994 XX XXX XX XX</p>
-                  <p className="text-sm text-gray-400">Call for table booking</p>
+                  <p className="text-sm text-gray-400">{t('callForBooking')}</p>
                 </div>
               </div>
 
@@ -59,9 +61,9 @@ export default function Contact() {
                   <i className="fas fa-info-circle text-lg"></i>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg">Service Information</h3>
-                  <p className="georgian-cream">10% Service Charge</p>
-                  <p className="text-sm text-gray-400">Added to all orders</p>
+                  <h3 className="font-semibold text-lg">{t('serviceInformation')}</h3>
+                  <p className="georgian-cream">{t('serviceCharge')}</p>
+                  <p className="text-sm text-gray-400">{t('addedToOrders')}</p>
                 </div>
               </div>
             </div>
@@ -72,7 +74,7 @@ export default function Contact() {
                 data-testid="button-make-reservation"
               >
                 <i className="fas fa-calendar-alt mr-2"></i>
-                Make Reservation
+                {t('makeReservation')}
               </Button>
               <Button 
                 variant="outline"
@@ -80,7 +82,7 @@ export default function Contact() {
                 data-testid="button-get-directions"
               >
                 <i className="fas fa-directions mr-2"></i>
-                Get Directions
+                {t('getDirections')}
               </Button>
             </div>
           </div>
@@ -88,16 +90,16 @@ export default function Contact() {
           <div className="relative">
             <div className="bg-georgian-cream/10 rounded-2xl p-12 text-center border border-georgian-cream/20" data-testid="map-placeholder">
               <i className="fas fa-map text-6xl georgian-gold mb-4"></i>
-              <h3 className="font-playfair text-2xl font-semibold mb-3">Interactive Map</h3>
+              <h3 className="font-playfair text-2xl font-semibold mb-3">{t('interactiveMap')}</h3>
               <p className="georgian-cream/80 mb-6">
-                Click to view our location on the map and get directions to Georgian Point Restaurant
+                {t('mapDescription')}
               </p>
               <Button 
                 className="bg-georgian-brown hover:bg-georgian-orange text-white px-6 py-3 rounded-full font-medium transition-all duration-300"
                 data-testid="button-open-maps"
               >
                 <i className="fas fa-external-link-alt mr-2"></i>
-                Open in Maps
+                {t('openInMaps')}
               </Button>
             </div>
           </div>

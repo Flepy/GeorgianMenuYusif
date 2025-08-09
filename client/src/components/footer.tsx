@@ -1,4 +1,7 @@
+import { useLanguage } from '@/hooks/useLanguage';
+
 export default function Footer() {
+  const { t } = useLanguage();
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -25,7 +28,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="georgian-cream/80 mb-4 max-w-md" data-testid="footer-description">
-              Experience authentic Georgian cuisine in the heart of Baku. Traditional recipes, warm hospitality, and unforgettable flavors await you.
+              {t('footerDescription')}
             </p>
             <div className="flex space-x-4" data-testid="social-links">
               <a href="#" className="georgian-cream hover:georgian-gold transition-colors" data-testid="link-facebook">
@@ -41,7 +44,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
+            <h4 className="font-semibold text-white mb-4">{t('quickLinks')}</h4>
             <ul className="space-y-2">
               <li>
                 <button 
@@ -49,7 +52,7 @@ export default function Footer() {
                   className="georgian-cream/80 hover:georgian-gold transition-colors"
                   data-testid="footer-link-home"
                 >
-                  Home
+                  {t('home')}
                 </button>
               </li>
               <li>
@@ -58,7 +61,7 @@ export default function Footer() {
                   className="georgian-cream/80 hover:georgian-gold transition-colors"
                   data-testid="footer-link-menu"
                 >
-                  Menu
+                  {t('menu')}
                 </button>
               </li>
               <li>
@@ -67,7 +70,7 @@ export default function Footer() {
                   className="georgian-cream/80 hover:georgian-gold transition-colors"
                   data-testid="footer-link-about"
                 >
-                  About
+                  {t('about')}
                 </button>
               </li>
               <li>
@@ -76,7 +79,7 @@ export default function Footer() {
                   className="georgian-cream/80 hover:georgian-gold transition-colors"
                   data-testid="footer-link-gallery"
                 >
-                  Gallery
+                  {t('gallery')}
                 </button>
               </li>
               <li>
@@ -85,14 +88,14 @@ export default function Footer() {
                   className="georgian-cream/80 hover:georgian-gold transition-colors"
                   data-testid="footer-link-contact"
                 >
-                  Contact
+                  {t('contact')}
                 </button>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Contact Info</h4>
+            <h4 className="font-semibold text-white mb-4">{t('contactInfo')}</h4>
             <ul className="space-y-2">
               <li className="georgian-cream/80" data-testid="footer-address">
                 <i className="fas fa-map-marker-alt mr-2"></i>
@@ -100,11 +103,11 @@ export default function Footer() {
               </li>
               <li className="georgian-cream/80" data-testid="footer-hours">
                 <i className="fas fa-clock mr-2"></i>
-                11:00 AM - 11:00 PM
+                {t('hours')}
               </li>
               <li className="georgian-cream/80" data-testid="footer-service-charge">
                 <i className="fas fa-percentage mr-2"></i>
-                Service charge 10%
+                {t('serviceCharge')}
               </li>
             </ul>
           </div>
@@ -112,7 +115,7 @@ export default function Footer() {
 
         <div className="border-t border-georgian-cream/20 mt-12 pt-8 text-center">
           <p className="georgian-cream/60" data-testid="footer-copyright">
-            © 2024 Georgian Point Restaurant. All rights reserved. | Made with ❤️ for authentic Georgian cuisine
+            {t('footerCopyright')}
           </p>
         </div>
       </div>

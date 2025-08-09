@@ -1,4 +1,7 @@
+import { useLanguage } from '@/hooks/useLanguage';
+
 export default function Gallery() {
+  const { t } = useLanguage();
   const galleryImages = [
     {
       id: 1,
@@ -44,16 +47,16 @@ export default function Gallery() {
         <div className="text-center mb-12 animate-slide-up">
           <div className="inline-flex items-center bg-georgian-cream border border-georgian-gold/30 rounded-full px-6 py-2 mb-6">
             <i className="fas fa-camera georgian-brown mr-2"></i>
-            <span className="georgian-dark font-medium">Gallery</span>
+            <span className="georgian-dark font-medium">{t('gallery')}</span>
           </div>
           
           <h2 className="font-playfair text-4xl md:text-5xl font-bold georgian-dark mb-4" data-testid="gallery-title">
-            Experience Our
-            <span className="georgian-brown"> Atmosphere</span>
+            {t('galleryTitle')}
+            <span className="georgian-brown">{t('galleryTitleAccent')}</span>
           </h2>
           
           <p className="text-gray-600 text-lg max-w-2xl mx-auto" data-testid="gallery-description">
-            Take a visual journey through our restaurant and discover the authentic Georgian ambiance
+            {t('galleryDescription')}
           </p>
         </div>
 

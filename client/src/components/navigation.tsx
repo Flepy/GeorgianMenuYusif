@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/hooks/useLanguage';
+import LanguageSwitcher from '@/components/language-switcher';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,41 +56,42 @@ export default function Navigation() {
               className="georgian-dark hover:georgian-brown transition-colors duration-300 font-medium"
               data-testid="nav-home"
             >
-              Home
+              {t('home')}
             </button>
             <button 
               onClick={() => scrollToSection('menu')} 
               className="georgian-dark hover:georgian-brown transition-colors duration-300 font-medium"
               data-testid="nav-menu"
             >
-              Menu
+              {t('menu')}
             </button>
             <button 
               onClick={() => scrollToSection('about')} 
               className="georgian-dark hover:georgian-brown transition-colors duration-300 font-medium"
               data-testid="nav-about"
             >
-              About
+              {t('about')}
             </button>
             <button 
               onClick={() => scrollToSection('gallery')} 
               className="georgian-dark hover:georgian-brown transition-colors duration-300 font-medium"
               data-testid="nav-gallery"
             >
-              Gallery
+              {t('gallery')}
             </button>
             <button 
               onClick={() => scrollToSection('contact')} 
               className="georgian-dark hover:georgian-brown transition-colors duration-300 font-medium"
               data-testid="nav-contact"
             >
-              Contact
+              {t('contact')}
             </button>
+            <LanguageSwitcher />
             <Button 
               className="bg-georgian-brown text-white hover:bg-georgian-orange transition-all duration-300"
               data-testid="button-reserve"
             >
-              Reserve Table
+              {t('reserveTable')}
             </Button>
           </div>
 
@@ -112,42 +116,45 @@ export default function Navigation() {
                 className="georgian-dark hover:georgian-brown py-2 transition-colors duration-300 text-left"
                 data-testid="mobile-nav-home"
               >
-                Home
+                {t('home')}
               </button>
               <button 
                 onClick={() => scrollToSection('menu')} 
                 className="georgian-dark hover:georgian-brown py-2 transition-colors duration-300 text-left"
                 data-testid="mobile-nav-menu"
               >
-                Menu
+                {t('menu')}
               </button>
               <button 
                 onClick={() => scrollToSection('about')} 
                 className="georgian-dark hover:georgian-brown py-2 transition-colors duration-300 text-left"
                 data-testid="mobile-nav-about"
               >
-                About
+                {t('about')}
               </button>
               <button 
                 onClick={() => scrollToSection('gallery')} 
                 className="georgian-dark hover:georgian-brown py-2 transition-colors duration-300 text-left"
                 data-testid="mobile-nav-gallery"
               >
-                Gallery
+                {t('gallery')}
               </button>
               <button 
                 onClick={() => scrollToSection('contact')} 
                 className="georgian-dark hover:georgian-brown py-2 transition-colors duration-300 text-left"
                 data-testid="mobile-nav-contact"
               >
-                Contact
+                {t('contact')}
               </button>
-              <Button 
-                className="bg-georgian-brown text-white hover:bg-georgian-orange transition-all duration-300 w-fit"
-                data-testid="mobile-button-reserve"
-              >
-                Reserve Table
-              </Button>
+              <div className="flex justify-between items-center pt-2">
+                <LanguageSwitcher />
+                <Button 
+                  className="bg-georgian-brown text-white hover:bg-georgian-orange transition-all duration-300"
+                  data-testid="mobile-button-reserve"
+                >
+                  {t('reserveTable')}
+                </Button>
+              </div>
             </div>
           </div>
         )}

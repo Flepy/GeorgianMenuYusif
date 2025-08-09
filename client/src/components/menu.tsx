@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { menuItems, menuCategories, MenuItem } from '@/data/menu';
+import { useLanguage } from '@/hooks/useLanguage';
 
 export default function Menu() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [filteredItems, setFilteredItems] = useState(menuItems);
+  const { t } = useLanguage();
 
   const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
@@ -22,7 +24,7 @@ export default function Menu() {
     >
       <img 
         src={item.image}
-        alt={item.name}
+        alt={t(item.nameKey)}
         className="w-full h-48 object-cover"
         data-testid={`menu-item-image-${item.id}`}
       />
@@ -32,7 +34,7 @@ export default function Menu() {
             className="font-playfair text-xl font-semibold georgian-dark"
             data-testid={`menu-item-name-${item.id}`}
           >
-            {item.name}
+            {t(item.nameKey)}
           </h3>
           <span 
             className="georgian-brown font-bold text-lg"
@@ -45,14 +47,14 @@ export default function Menu() {
           className="text-gray-600 text-sm mb-4"
           data-testid={`menu-item-description-${item.id}`}
         >
-          {item.description}
+          {t(item.descriptionKey)}
         </p>
         <div className="flex items-center justify-between">
           <div className="flex items-center text-sm text-gray-500">
             {item.isPopular && (
               <>
                 <i className="fas fa-fire mr-1 georgian-accent"></i>
-                <span>Popular</span>
+                <span>{t('popular')}</span>
               </>
             )}
             {item.rating && (
@@ -82,16 +84,16 @@ export default function Menu() {
         <div className="text-center mb-12 animate-slide-up">
           <div className="inline-flex items-center bg-georgian-cream border border-georgian-gold/30 rounded-full px-6 py-2 mb-6">
             <i className="fas fa-utensils georgian-brown mr-2"></i>
-            <span className="georgian-dark font-medium">Our Menu</span>
+            <span className="georgian-dark font-medium">{t('ourMenu')}</span>
           </div>
           
           <h2 className="font-playfair text-4xl md:text-5xl font-bold georgian-dark mb-4" data-testid="menu-title">
-            Traditional Georgian
-            <span className="georgian-brown"> Cuisine</span>
+            {t('menuTitle')}
+            <span className="georgian-brown">{t('menuTitleAccent')}</span>
           </h2>
           
           <p className="text-gray-600 text-lg max-w-2xl mx-auto" data-testid="menu-description">
-            Discover authentic flavors from the heart of Georgia, crafted with love and traditional techniques
+            {t('menuDescription')}
           </p>
         </div>
 
@@ -108,7 +110,7 @@ export default function Menu() {
               }`}
               data-testid={`button-category-${category.id}`}
             >
-              {category.name}
+              {t(category.nameKey)}
             </Button>
           ))}
         </div>
@@ -124,7 +126,7 @@ export default function Menu() {
           <div className="inline-flex items-center bg-georgian-cream/50 border border-georgian-gold/30 rounded-full px-8 py-4">
             <i className="fas fa-info-circle georgian-brown mr-3"></i>
             <span className="georgian-dark font-medium" data-testid="service-charge-info">
-              Service charge 10% is added to all orders
+              {t('serviceChargeInfo')}
             </span>
           </div>
         </div>

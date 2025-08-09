@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/hooks/useLanguage';
 
 export default function Hero() {
+  const { t } = useLanguage();
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -30,20 +32,20 @@ export default function Hero() {
         <div className="mb-6">
           <div className="inline-flex items-center bg-georgian-gold/20 backdrop-blur-sm border border-georgian-gold/30 rounded-full px-6 py-2 mb-6">
             <i className="fas fa-star georgian-gold mr-2"></i>
-            <span className="georgian-cream font-medium">Authentic Georgian Cuisine</span>
+            <span className="georgian-cream font-medium">{t('authenticGeorgianCuisine')}</span>
           </div>
         </div>
         
         <h1 className="font-playfair text-5xl md:text-7xl font-bold mb-6 leading-tight" data-testid="hero-title">
-          Georgian Point
-          <span className="block text-3xl md:text-4xl font-medium georgian-cream mt-2">Restaurant</span>
+          {t('heroTitle')}
+          <span className="block text-3xl md:text-4xl font-medium georgian-cream mt-2">{t('heroSubtitle')}</span>
         </h1>
         
         <p 
           className="text-xl md:text-2xl georgian-cream mb-8 max-w-2xl mx-auto leading-relaxed"
           data-testid="hero-description"
         >
-          Experience the rich flavors and warm hospitality of Georgia in the heart of Baku, Azerbaijan
+          {t('heroDescription')}
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -53,7 +55,7 @@ export default function Hero() {
             data-testid="button-view-menu"
           >
             <i className="fas fa-utensils mr-2"></i>
-            View Our Menu
+            {t('viewMenu')}
           </Button>
           <Button 
             onClick={() => scrollToSection('contact')}
@@ -62,7 +64,7 @@ export default function Hero() {
             data-testid="button-find-us"
           >
             <i className="fas fa-map-marker-alt mr-2"></i>
-            Find Us
+            {t('findUs')}
           </Button>
         </div>
       </div>
